@@ -26,10 +26,10 @@ public:
 char simbolo_lleno;
 
 Obstaculo():Entidad(){
-coord_x=0;
-coord_y=0;
-simbolo_lleno='x';
+
+simbolo_lleno='*';
 }
+
 
 char get_char(){
 return simbolo_lleno;
@@ -45,40 +45,89 @@ public:
     char simbolo;
     Jugador():Entidad(){
         simbolo='o';
-        coord_x=0;
-coord_y=0;
+
+    }
+    Jugador(int x,int y):Entidad(x,y){
+    simbolo='o';
     }
 };
 
 class Mapa{
 public:
     Obstaculo* tempos=new Obstaculo[36];
+    Jugador pajaro;
 
 
 
     char matriz[10][10];
-int contar=0;
+
 
 
 
 
     Mapa(){
-        for(int i=0;i<36;i++){
-        tempos[i].simbolo_lleno='*';
-    }
-    /*
-    for(int i=0;i<10;i++){
-        for(int j=0;j<10;j++){
-            matriz[i][j]=ostaculo[contar].simbolo_lleno;
-            contar++;
+        for(int i=0;i<10;i++){
+            for(int j=0;j<10;j++){
+                matriz[i][j]=' ';
+            }
         }
-    }*/
+
     }
+
+
+
+    //para probar si imprime
     void dime_algo(){
-    cout<<tempos[0];
+        cout<<pajaro.simbolo;
+    cout<<tempos[0].simbolo_lleno; //solo faltaba poner el simbolo_lleno XDDDDD
+}
+
+void llenar_bordes(){
+    int contar=0;
+for(int i=0;i<10;i++){
+    for(int j=0;j<10;j++){
+            if(i==0){
+                matriz[i][j]=tempos[contar].simbolo_lleno;
+                    contar++;
+            }
+            else if(i==9){
+                matriz[i][j]=tempos[contar].simbolo_lleno;
+                    contar++;
+            }
+            else if(j==0){
+                    matriz[i][j]=tempos[contar].simbolo_lleno;
+                    contar++;
+                    }
+            else if(j==9){
+                     matriz[i][j]=tempos[contar].simbolo_lleno;
+                    contar++;
+                    }
+    }
+}
 }
 
 
+
+void Poner_Jugador(int x,int y){
+    pajaro=Jugador(x,y);
+    matriz[y][x]=pajaro.simbolo;
+
+
+}
+
+~Mapa(){
+delete[] tempos;
+}
+
+void imprimir_matriz(){
+for(int i=0;i<10;i++){
+    for(int j=0;j<10;j++){
+            cout<<matriz[i][j];
+    }
+    cout<<endl;
+
+}
+}
 
 };
 
@@ -91,5 +140,9 @@ int main(){
 cout<<"funciona"<<endl;
 Mapa tempo;
 tempo.dime_algo();
+cout<<endl;
+tempo.llenar_bordes();
+tempo.Poner_Jugador(5,5);
+tempo.imprimir_matriz();
 return 0;
 }
