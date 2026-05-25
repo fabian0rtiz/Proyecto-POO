@@ -29,43 +29,39 @@ Obstaculo():Entidad(){
 
 simbolo_lleno='*';
 }
-
-
 char get_char(){
 return simbolo_lleno;
 }
-
-
-
 
 };
 
 class Jugador:public Entidad{
 public:
+    // atributo
+    int score;
     char simbolo;
     Jugador():Entidad(){
         simbolo='o';
-
+        score = 0;
     }
     Jugador(int x,int y):Entidad(x,y){
     simbolo='o';
+    score = 0;
+    }
+    //función aumentar score
+    void aumentars_core(){
+        score++;
     }
 };
 
 class Mapa{
 public:
-    Obstaculo* tempos=new Obstaculo[36];
+    Obstaculo* tempos;
     Jugador pajaro;
-
-
-
     char matriz[10][10];
 
-
-
-
-
     Mapa(){
+        tempos=new Obstaculo[36];
         for(int i=0;i<10;i++){
             for(int j=0;j<10;j++){
                 matriz[i][j]=' ';
@@ -73,9 +69,6 @@ public:
         }
 
     }
-
-
-
     //para probar si imprime
     void dime_algo(){
         cout<<pajaro.simbolo;
@@ -106,8 +99,6 @@ for(int i=0;i<10;i++){
 }
 }
 
-
-
 void Poner_Jugador(int x,int y){
     pajaro=Jugador(x,y);
     matriz[y][x]=pajaro.simbolo;
@@ -120,6 +111,7 @@ delete[] tempos;
 }
 
 void imprimir_matriz(){
+cout<<"SCORE: "<< pajaro.score<<endl;
 for(int i=0;i<10;i++){
     for(int j=0;j<10;j++){
             cout<<matriz[i][j];
@@ -130,10 +122,6 @@ for(int i=0;i<10;i++){
 }
 
 };
-
-
-
-
 
 
 int main(){
